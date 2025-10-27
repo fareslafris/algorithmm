@@ -1,0 +1,36 @@
+ALGORITHM test_orthogonal
+VAR
+    n, dim, i, j: INTEGER
+    v1, v2: ARRAY OF REAL[50]
+    ps: REAL
+BEGIN
+    Write("Combien de couples de vecteurs voulez-vous tester ? ")
+    Read(n)
+
+    FOR i FROM 1 TO n DO
+        Write("Dimension du vecteur ", i, " : ")
+        Read(dim)
+
+        // Lecture du vecteur 1
+        FOR j FROM 0 TO dim-1 DO
+            Write("v1[", j, "] = ")
+            Read(v1[j])
+        END_FOR
+
+        // Lecture du vecteur 2
+        FOR j FROM 0 TO dim-1 DO
+            Write("v2[", j, "] = ")
+            Read(v2[j])
+        END_FOR
+
+        // Calcul du produit scalaire
+        CALL dot_product(v1, v2, dim, ps)
+
+        // Vérifier orthogonalité
+        IF ps = 0 THEN
+            Write("Les vecteurs ", i, " sont orthogonaux")
+        ELSE
+            Write("Les vecteurs ", i, " ne sont pas orthogonaux")
+        END_IF
+    END_FOR
+END
